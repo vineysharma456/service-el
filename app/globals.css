@@ -1,26 +1,218 @@
 @import "tailwindcss";
 
+/* ─── Design tokens ─────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --brand-900: #0b1f3a;
+  --brand-800: #132c52;
+  --brand-600: #1d4ed8;
+  /* Accent */
+  --accent-500: #f26b3a;
+  --accent-600: #d9541f;
+  --accent-50: #fff4ef;
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-alt: #f5f7fb;
+  /* Text */
+  --ink: #111827;
+  --muted: #6b7280;
+  /* Borders */
+  --border: #e5e7eb;
+  /* States */
+  --success: #16a34a;
+  --danger: #dc2626;
 }
 
+/* ─── Tailwind v4 theme mapping ─────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-brand-900: var(--brand-900);
+  --color-brand-800: var(--brand-800);
+  --color-brand-600: var(--brand-600);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-50: var(--accent-50);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  /* Typography */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+
+  /* Border radius */
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+
+  /* Container */
+  --container-site: 80rem; /* 1280px */
+
+  /* Animations */
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Base styles ───────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* ─── Component & utility patterns ─────────────────────────────── */
+.elora-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px -4px rgb(11 31 58 / 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.elora-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgb(11 31 58 / 0.12);
+}
+
+.elora-hero-grid {
+  background-image:
+    radial-gradient(circle at 80% 20%, rgb(242 107 58 / 0.16), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgb(29 78 216 / 0.22), transparent 50%),
+    linear-gradient(135deg, #071529 0%, #0b1f3a 55%, #122c52 100%);
+}
+
+/* Radix Sheet open/close transitions without external animate plugins */
+[data-state="open"].sheet-overlay {
+  opacity: 1;
+}
+[data-state="closed"].sheet-overlay {
+  opacity: 0;
+}
+
+/* Prose styling for blog article bodies */
+.elora-prose p {
+  margin-bottom: 1.125rem;
+  color: var(--ink);
+  line-height: 1.75;
+}
+.elora-prose ul,
+.elora-prose ol {
+  margin: 0.75rem 0 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.elora-prose ul {
+  list-style-type: disc;
+}
+.elora-prose ol {
+  list-style-type: decimal;
+}
+.elora-prose li {
+  line-height: 1.65;
+}
+.elora-prose strong {
+  color: var(--brand-900);
+  font-weight: 600;
+}
+
+/* ─── Skip-to-content link ──────────────────────────────────────── */
+.skip-link {
+  position: fixed;
+  top: -9999px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.6rem 1.1rem;
+  background: var(--accent-500);
+  color: #fff;
+  border-radius: 0 0 0.5rem 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ─── Focus ring ────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 3px;
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
