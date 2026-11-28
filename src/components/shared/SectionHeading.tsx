@@ -30,7 +30,7 @@ export default function SectionHeading({
         <p
           className={cn(
             "text-xs font-bold uppercase tracking-widest mb-2.5",
-            light ? "text-accent-500" : "text-accent-600"
+            light ? "text-accent-400" : "text-accent-600"
           )}
         >
           {eyebrow}

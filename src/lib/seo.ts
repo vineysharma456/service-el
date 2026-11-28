@@ -41,9 +41,6 @@ export function buildMetadata({
       title,
       description,
       images: [ogImage],
-      ...(siteConfig.twitterHandle.startsWith("TODO_")
-        ? {}
-        : { site: siteConfig.twitterHandle }),
     },
     robots: noIndex
       ? { index: false, follow: false }
@@ -58,18 +55,17 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo/elevora-app-badge.png`,
+    logo: `${siteConfig.url}/images/logo/elevora-card-badge.png`,
     contactPoint: {
       "@type": "ContactPoint",
       telephone: siteConfig.phone,
       contactType: "customer service",
       email: siteConfig.email,
     },
-    sameAs: Object.values(siteConfig.socials).filter((v) => !v.startsWith("TODO_")),
   };
 }
 
-/** WebSite JSON-LD with sitelinks search box */
+/** WebSite JSON-LD */
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -139,7 +135,7 @@ export function articleJsonLd({
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
-      logo: { "@type": "ImageObject", url: `${siteConfig.url}/images/logo/elevora-app-badge.png` },
+      logo: { "@type": "ImageObject", url: `${siteConfig.url}/images/logo/elevora-card-badge.png` },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${siteConfig.url}${path}` },
   };

@@ -160,23 +160,23 @@ export default function AboutPage() {
       <section className="py-14 md:py-20 bg-white">
         <Container>
           <SectionHeading
-            eyebrow="Global Presence"
-            title="Our Office Locations"
-            subtitle="Visit an Elevora Services office or schedule an online video consultation from anywhere."
+            eyebrow="Administration Office"
+            title="Visit Our Office"
+            subtitle="Visit Elevora Services in Chandigarh or schedule an online video consultation from anywhere."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="max-w-xl mx-auto">
             {offices.map((office) => (
-              <div key={office.city} className="elora-card p-6">
-                <h3 className="text-lg font-bold text-brand-900 font-heading">
+              <div key={office.city} className="elora-card p-6 md:p-8">
+                <h3 className="text-xl font-bold text-brand-900 font-heading">
                   {office.city}
                 </h3>
                 <p className="text-xs font-semibold text-accent-600 mb-3">
                   {office.country}
                 </p>
-                <p className="text-sm text-muted mb-3">{office.address}</p>
-                <p className="text-xs text-ink">Phone: {office.phone}</p>
-                <p className="text-xs text-ink">Email: {office.email}</p>
+                <p className="text-sm text-muted mb-4">{office.address}</p>
+                <p className="text-sm text-ink">Phone: {office.phone}</p>
+                <p className="text-sm text-ink">Email: {office.email}</p>
               </div>
             ))}
           </div>

@@ -31,13 +31,23 @@ export default function MobileNav({ megaItems, simpleLinks }: MobileNavProps) {
       <SheetContent side="right" className="overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="sr-only">Elevora Services</SheetTitle>
-          <Image
-            src="/images/logo/elevora-logo-light.png"
-            alt="Elevora Services"
-            width={160}
-            height={40}
-            className="h-8 w-auto object-contain"
-          />
+          <div className="flex items-center gap-2.5">
+            <Image
+              src="/images/logo/elevora-card-mark.svg"
+              alt="Elevora Services logo"
+              width={36}
+              height={36}
+              className="h-9 w-9 object-contain"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="text-base font-extrabold tracking-wider text-brand-900 font-heading uppercase">
+                Elevora
+              </span>
+              <span className="text-[10px] font-semibold tracking-[0.24em] text-[#B58E4C] uppercase mt-0.5">
+                Services
+              </span>
+            </span>
+          </div>
         </SheetHeader>
 
         <div className="flex flex-col gap-1 p-6 pt-4">

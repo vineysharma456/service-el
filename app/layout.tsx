@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/images/logo/elevora-app-badge.png", type: "image/png" },
+      { url: "/images/logo/elevora-card-badge.png", type: "image/png" },
     ],
-    apple: "/images/logo/elevora-app-badge.png",
+    apple: "/images/logo/elevora-card-badge.png",
   },
 };
 

@@ -20,8 +20,9 @@ export const stats: Stat[] = [
     icon: "Award",
   },
   {
-    label: "Offices Worldwide",
-    value: 4,
+    label: "Global Destinations",
+    value: 6,
+    suffix: "+",
     icon: "MapPin",
   },
 ];

@@ -24,7 +24,7 @@ export default function TopBar() {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-accent-500 transition-colors"
+            className="flex items-center gap-1.5 hover:text-white/80 transition-colors"
             aria-label="Chat with us on WhatsApp"
           >
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -32,9 +32,15 @@ export default function TopBar() {
           </a>
           <Link
             href="/contact/"
-            className="hidden sm:inline hover:text-accent-500 transition-colors"
+            className="hidden sm:inline hover:text-white/80 transition-colors"
           >
             Contact Us
+          </Link>
+          <Link
+            href="/eligibility/"
+            className="rounded-full bg-white px-3.5 py-1 text-xs font-bold text-accent-600 shadow-xs hover:bg-surface-cream transition-colors"
+          >
+            Free Assessment
           </Link>
         </div>
       </div>

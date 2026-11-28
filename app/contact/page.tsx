@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { buildMetadata } from "@/src/lib/seo";
 import { siteConfig } from "@/src/config/site";
 import { offices } from "@/src/data/offices";
@@ -10,7 +10,7 @@ import ContactForm from "@/src/components/forms/ContactForm";
 export const metadata: Metadata = buildMetadata({
   title: "Contact Us",
   description:
-    "Contact Elevora Services for free immigration, work visa, study abroad, and test coaching counselling. Send an enquiry or visit our offices.",
+    "Contact Elevora Services Administration Office in Sector-13, Chandigarh for student visas, work permits, travel visas, and immigration counselling.",
   path: "/contact/",
 });
 
@@ -26,6 +26,13 @@ export default function ContactPage() {
     url: `${siteConfig.url}/contact/`,
     telephone: siteConfig.phone,
     email: siteConfig.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Cabin No. C-2, Second Floor, SCO-914, Sector-13",
+      addressLocality: "Chandigarh",
+      postalCode: "160101",
+      addressCountry: "IN",
+    },
   };
 
   return (
@@ -38,7 +45,7 @@ export default function ContactPage() {
       <PageHero
         badge="Get in Touch"
         title="Contact Elevora Services"
-        subtitle="Have a question about PR, work visas, university admissions, or IELTS coaching? Send us a message and our team will reply within 24 hours."
+        subtitle="Have a question about student visas, work permits, travel visas, or PR pathways? Send us a message or visit our Administration Office in Chandigarh."
         crumbs={[{ name: "Contact Us", href: "/contact/" }]}
       />
 
@@ -56,11 +63,11 @@ export default function ContactPage() {
               <ContactForm />
             </div>
 
-            {/* Direct contact + offices */}
+            {/* Direct contact + Administration Office */}
             <aside className="lg:col-span-5 space-y-6">
               <div className="elora-card p-6 space-y-4">
                 <h2 className="text-xl font-bold text-brand-900 font-heading">
-                  Direct Channels
+                  Primary Contact
                 </h2>
 
                 <a
@@ -94,6 +101,23 @@ export default function ContactPage() {
                 </a>
 
                 <a
+                  href={siteConfig.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 rounded-xl bg-surface-alt p-3.5 hover:bg-accent-50 transition-colors"
+                >
+                  <Globe className="h-5 w-5 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                      Website
+                    </p>
+                    <p className="text-sm font-bold text-brand-900">
+                      {siteConfig.websiteDisplay}
+                    </p>
+                  </div>
+                </a>
+
+                <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -105,46 +129,38 @@ export default function ContactPage() {
                       WhatsApp Counselling
                     </p>
                     <p className="text-sm font-bold text-brand-900">
-                      Chat with an advisor now
+                      Chat with us on {siteConfig.phoneDisplay}
                     </p>
                   </div>
                 </a>
 
                 <div className="flex items-center gap-2 text-xs text-muted pt-1">
                   <Clock className="h-4 w-4 text-accent-500 shrink-0" aria-hidden="true" />
-                  <span>Monday – Saturday, 9:30 AM – 6:30 PM (local office hours)</span>
+                  <span>Monday – Saturday, 9:30 AM – 6:30 PM</span>
                 </div>
               </div>
 
               <div className="elora-card p-6 space-y-4">
                 <h2 className="text-xl font-bold text-brand-900 font-heading">
-                  Office Locations
+                  Administration Office
                 </h2>
-                <div className="space-y-4 divide-y divide-border">
-                  {offices.map((office, idx) => (
-                    <div key={office.city} className={idx > 0 ? "pt-4" : ""}>
-                      <div className="flex items-start gap-2.5">
-                        <MapPin
-                          className="h-4 w-4 text-accent-500 shrink-0 mt-1"
-                          aria-hidden="true"
-                        />
-                        <div className="text-sm">
-                          <p className="font-bold text-brand-900">
-                            {office.city} — {office.country}
-                          </p>
-                          <p className="text-muted text-xs mt-0.5">{office.address}</p>
-                          {office.mapUrl && !office.mapUrl.startsWith("TODO_") && (
-                            <a
-                              href={office.mapUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 mt-1.5 text-xs font-semibold text-brand-600 hover:text-accent-600"
-                            >
-                              <span>View on Google Maps</span>
-                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
+                <div className="space-y-4">
+                  {offices.map((office) => (
+                    <div key={office.city} className="flex items-start gap-2.5">
+                      <MapPin
+                        className="h-4 w-4 text-accent-500 shrink-0 mt-1"
+                        aria-hidden="true"
+                      />
+                      <div className="text-sm">
+                        <p className="font-bold text-brand-900">
+                          {office.city}
+                        </p>
+                        <p className="text-xs font-medium text-accent-600">
+                          {office.country}
+                        </p>
+                        <p className="text-muted text-sm mt-1">
+                          {office.address}
+                        </p>
                       </div>
                     </div>
                   ))}

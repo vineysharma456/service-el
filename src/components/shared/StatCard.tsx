@@ -65,7 +65,7 @@ export default function StatCard({ stat }: StatCardProps) {
       ref={ref}
       className="flex flex-col items-center text-center p-6 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm"
     >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-500/20 text-accent-500">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-400/20 text-accent-400">
         <Icon className="h-6 w-6" aria-hidden="true" />
       </div>
       <div className="text-3xl md:text-4xl font-bold text-white font-heading tabular-nums">
