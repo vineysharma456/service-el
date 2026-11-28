@@ -9,7 +9,6 @@ import { Button } from "@/src/components/ui/button";
 
 const aboutLinks = [
   { label: "About Us", href: "/about/" },
-  { label: "Our Team", href: "/about/#team" },
   { label: "Testimonials", href: "/testimonials/" },
   { label: "Blog", href: "/blog/" },
 ];

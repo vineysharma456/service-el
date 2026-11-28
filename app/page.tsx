@@ -11,7 +11,6 @@ import StatsStrip from "@/src/components/home/StatsStrip";
 import LatestUpdates from "@/src/components/home/LatestUpdates";
 import AboutSnippet from "@/src/components/home/AboutSnippet";
 import TestimonialsCarousel from "@/src/components/home/TestimonialsCarousel";
-import CareersCTA from "@/src/components/home/CareersCTA";
 import FinalCTA from "@/src/components/home/FinalCTA";
 
 export const metadata: Metadata = buildMetadata({
@@ -33,7 +32,6 @@ export default function HomePage() {
       <LatestUpdates />
       <AboutSnippet />
       <TestimonialsCarousel />
-      <CareersCTA />
       <FinalCTA />
     </>
   );

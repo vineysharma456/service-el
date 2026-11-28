@@ -13,7 +13,7 @@ import CTAButton from "@/src/components/shared/CTAButton";
 export const metadata: Metadata = buildMetadata({
   title: "About Elevora Services",
   description:
-    "Learn about Elevora Services — our story, mission, ethical counselling standards, leadership team, and global offices.",
+    "Learn about Elevora Services — our story, mission, ethical counselling standards, and Administration Office in Chandigarh.",
   path: "/about/",
 });
 
@@ -44,13 +44,6 @@ const values = [
   },
 ];
 
-const teamMembers = [
-  { name: "TODO_ABOUT_LEAD_1", role: "Managing Director & Principal Advisor", exp: "12+ years" },
-  { name: "TODO_ABOUT_LEAD_2", role: "Head of Skilled Migration (Canada & Australia)", exp: "9+ years" },
-  { name: "TODO_ABOUT_LEAD_3", role: "Lead Study Abroad & Germany Counsellor", exp: "8+ years" },
-  { name: "TODO_ABOUT_LEAD_4", role: "Head of Language & Test Coaching", exp: "10+ years" },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -69,7 +62,7 @@ export default function AboutPage() {
               variant="outline"
               className="border-white/40 text-white hover:bg-white hover:text-brand-900"
             >
-              Contact Our Team
+              Contact Us
             </CTAButton>
           </>
         }
@@ -90,10 +83,7 @@ export default function AboutPage() {
                 {siteConfig.name} was founded to bring clarity and accountability to overseas career and immigration consulting. Too often, applicants face fragmented advice or opaque timelines. We built a structured advisory practice where every case starts with an objective profile audit.
               </p>
               <p className="text-muted leading-relaxed">
-                Today, our team of {siteConfig.teamSize} advisors, documentation specialists, and test coaches supports clients targeting Canada, Australia, Germany, the United Kingdom, UAE, and Europe.
-              </p>
-              <p className="text-xs text-muted italic">
-                Note: Placeholder company metrics ({siteConfig.foundingYear}, {siteConfig.teamSize}, {siteConfig.officeCount}) can be updated in src/config/site.ts.
+                Today, our advisors, documentation specialists, and test coaches support clients targeting Canada, Australia, Germany, the United Kingdom, UAE, and Europe.
               </p>
             </div>
 
@@ -128,36 +118,8 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Team */}
-      <section id="team" className="py-14 md:py-20 bg-surface-alt">
-        <Container>
-          <SectionHeading
-            eyebrow="Leadership & Advisors"
-            title="Meet Our Core Team"
-            subtitle="Replace the placeholder profiles below with your leadership team bios."
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {teamMembers.map((member) => (
-              <div key={member.name} className="elora-card p-6 text-center">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-900 text-white font-heading font-bold text-lg">
-                  ES
-                </div>
-                <h3 className="text-base font-bold text-brand-900 font-heading">
-                  {member.name}
-                </h3>
-                <p className="mt-1 text-xs font-medium text-accent-600">
-                  {member.role}
-                </p>
-                <p className="mt-2 text-xs text-muted">Experience: {member.exp}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {/* Offices */}
-      <section className="py-14 md:py-20 bg-white">
+      <section className="py-14 md:py-20 bg-surface-alt">
         <Container>
           <SectionHeading
             eyebrow="Administration Office"
